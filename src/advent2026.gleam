@@ -1,13 +1,10 @@
-import day07
+//// First day's functions
+
+import day11
 import gleam/io
 
-pub fn main() {
-  io.println("Hello from advent2026!" <> foo())
-
-  let res = day07.day07_1()
-  echo res
-}
-
-pub fn foo() -> String {
-  "hello"
+pub fn main() -> Nil {
+  io.println("Hello from advent2026!")
+  let _ = echo day11.day11_2()
+  Nil
 }
