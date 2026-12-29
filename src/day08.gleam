@@ -1,12 +1,10 @@
 import gleam/int
 import gleam/string
 
-// Day 8 time
 pub fn day8_1() -> String {
   find_in_password("qwdbpkgr", 1614, 16)
 }
 
-// Day 8 time
 pub fn day8_2() -> String {
   find_in_password1("qwdbpkgr", 100_000_000_001_614, 16)
 }
@@ -55,19 +53,6 @@ pub fn find_n(try: Int) -> Int {
   }
 }
 
-// fn find_long_in_password(
-//   so_far: String,
-//   step: Int,
-//   cut_off_len: Int,
-//   find_start: Int,
-//   find_len: Int,
-// ) {
-//   let take = string.slice(so_far, 0, step)
-//   let remainder = string.slice(so_far, 1, string.length(so_far))
-
-//   let new_str = remainder <> string.reverse(take)
-// }
-
 pub fn find_in_password(seed: String, start: Int, len: Int) -> String {
   expand_password_to_len(seed, 1, start + len)
   |> string.slice(start - 1, len)
@@ -76,13 +61,7 @@ pub fn find_in_password(seed: String, start: Int, len: Int) -> String {
 fn steps_to_start(step: Int, length: Int, start: Int) -> #(Int, Int) {
   let new_len = length + step
   case new_len {
-    x if x > start -> {
-      echo "PREV: "
-        <> int.to_string(step - 1)
-        <> "  l: "
-        <> int.to_string(length)
-      #(step, length)
-    }
+    x if x > start -> #(step, length)
     _ -> steps_to_start(step + 1, new_len, start)
   }
 }
@@ -106,12 +85,9 @@ pub fn find_in_password1(seed: String, start: Int, len: Int) -> String {
     steps_to_start(1, string.length(seed), start)
     |> echo
 
-  let source_length =
-    last_step * 2
-    |> echo
+  let source_length = last_step * 2
 
   let source_string = expand_password_to_len(seed, 1, source_length)
-  // |> echo
 
   let search_adjusted =
     start - penultimate_len - 1
@@ -119,7 +95,6 @@ pub fn find_in_password1(seed: String, start: Int, len: Int) -> String {
 
   let target_string =
     string.reverse(string.slice(source_string, last_step - 1, last_step))
-  // |> echo
 
   string.slice(target_string, search_adjusted, len)
   |> echo

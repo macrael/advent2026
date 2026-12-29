@@ -30,12 +30,21 @@ ME is +0,100 from MA"
 
 const my_lol_test_in =
   "MA is at 1,1
-MB is between MA and MC
-MC is between MB and MD
+MB is between MA and MC   --- kinda get MAMB, MAMC, "MBMC"
+MC is between MB and MD     ----- "MBMC", MBMD, MCMD
 MD is +0,100 from MA
 X is 0,0 from MB"
 
 const test__in = #(my_lol_test_in, #(1, -25))
+
+const my_lol_test_in =
+  "MA is at 1,1
+MB is between MA and MC   --- kinda get MAMB, MAMC, "MBMC"
+MC is between MB and MD     ----- "MBMC", MBMD, MCMD
+MD is between MC and ME
+ME is +0,100 from MA
+X is 0,0 from MB"
+
 
 // mb = (ma + mc) / 2
 // mc = (mb  + (ma +100)) / 2
@@ -50,7 +59,7 @@ const test__in = #(my_lol_test_in, #(1, -25))
 const my_lol_from_between_in =
   "MA is at 1,1
 MA is between MB and MC
-MC is 0,50 from MB
+MC is 0,50 from MB    --MBMC
 X is 0,0 from MB"
 
 const test_from_between_in = #(my_lol_from_between_in, #(1, -25))
