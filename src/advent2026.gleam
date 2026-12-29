@@ -1,10 +1,10 @@
-import day03
+import day07
 import gleam/io
 
 pub fn main() {
   io.println("Hello from advent2026!" <> foo())
 
-  let res = day03.day01_1()
+  let res = day07.day07_1()
   echo res
 }
 

@@ -1,14 +1,6 @@
 import day03
 import gleam/list
 
-// gleeunit test functions end in `_test`
-pub fn hello_world_test() {
-  let name = "Joe"
-  let greeting = "Hello, " <> name <> "!"
-
-  assert greeting == "Hello, Joe!"
-}
-
 const t11 =
   "#...#
 .....
@@ -110,6 +102,7 @@ const tr11 =
 #...#"
 
 const tr12 =
+  // 0,1,    1,4    3,0      4, 3
   ".#...
 ....#
 .....
@@ -166,7 +159,7 @@ const tr196 =
 #######
 #######"
 
-pub fn day03_rotate_test() {
+pub fn day03_rotate() {
   let tests = [
     #(tr11, 1),
     #(tr12, 1),
@@ -180,7 +173,7 @@ pub fn day03_rotate_test() {
 
   list.each(tests, fn(t) {
     echo "new test"
-    let res = day03.safe_count_trees(t.0)
+    let res = day03.safe_count_mapped_trees(t.0)
     assert res == Ok(t.1)
   })
 }
